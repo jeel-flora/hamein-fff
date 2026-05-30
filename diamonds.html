@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Get Diamonds</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                    <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1>Get Diamonds</h1>
+                        <div class="coin-badge">
+                            <img src="assets/icons/diamond.png" alt="diamond" />
+                            <div class="divider"></div>
+                            <span id="coin">0</span> 
+                        </div>
+                    </div>
+
+                    <!-- Cards -->
+                    <div class="cards-wrapper">
+
+                        <div class="gadsbanner">
+                            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640"
+                                data-ad-slot="7585417296" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                        
+                            <label
+                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                        
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script> -->
+
+                            <!-- /22650303251/Display_1 -->
+                            <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                            <script>
+                                googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                            </script>
+                            </div>
+                        </div>
+
+                        <!-- Spin Wheel -->
+                        <div>
+                            <a href="spin-wheel.html" class="diamond-card card-spin">
+                                <img class="card-left-img" src="assets/images/spin_wheel.webp" alt="Spin Wheel"
+                                    loading="lazy">
+                            </a>
+                        </div>
+                        <!-- Daily Reward -->
+                        <div>
+                            <a href="daily-rewards.html" class="diamond-card card-reward">
+                                <img class="card-left-img" src="assets/images/daily_reward.webp" alt="Daily Reward"
+                                    loading="lazy">
+
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        document.getElementById("backButton").addEventListener("click", function () {
+            window.history.back();
+        });
+
+        // Load diamond count from localStorage key "coins"
+        const savedCoins = localStorage.getItem("coins");
+        document.getElementById("coin").textContent = savedCoins !== null ? savedCoins : 0;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.addEventListener("click", function (event) {
+                const link = event.target.closest("a");
+                if (link && link.getAttribute("href")) {
+                    const url = link.getAttribute("href");
+                    if (url.startsWith("#") || url.startsWith("javascript:") ||
+                        url.startsWith("mailto:") || url.startsWith("tel:")) return;
+                    event.preventDefault();
+                    window.location.href = url;
+                }
+            });
+        });
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+
+</html>

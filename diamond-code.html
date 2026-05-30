@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Diamond Codes</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+
+    <style>
+        .header-spacer { width: 32px; }
+
+        /* ── Screens ── */
+        .screen { display: none; padding: 24px 16px 0; }
+        .screen.active { display: block; }
+
+        /* ════════════════════════════
+           SCREEN 1 — Intro
+        ════════════════════════════ */
+        .intro-card {
+            padding: 18px 20px 24px;
+            text-align: center;
+            text-wrap: auto;
+        }
+        .intro-card h2 {
+            font-size: 20px; font-weight: 500;
+            color: #FFF2F2; margin-bottom: 10px;
+        }
+        .intro-card p {
+            font-size: 16px; color: #FFF2F2;
+            line-height: 1.65; margin-bottom: 24px;
+            font-weight: 300;
+        }
+        .check-code-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(90deg, #037AFF 1.17%, #08BAFF 98.56%);
+            border: none; border-radius: 50px;
+            color: #fff; font-size: 17px; font-weight: 700;
+            cursor: pointer; font-family: 'Rubik', sans-serif;
+        }
+        .check-code-btn:active { opacity: 0.85; transform: scale(0.98); }
+
+        /* ════════════════════════════
+           SCREEN 2 — Rewards list
+        ════════════════════════════ */
+        .rewards-list {
+            display: flex; flex-direction: column; gap: 12px; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal;
+        }
+        .reward-btn {
+            width: 100%; padding: 18px;
+            border: none; border-radius: 14px;
+            color: #fff; font-size: 20px;
+            font-style: italic; cursor: pointer;
+            letter-spacing: 0.5px;
+            font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal;
+            transition: transform 0.1s, opacity 0.15s;
+        }
+        .reward-btn:active { transform: scale(0.97); opacity: 0.9; }
+        .reward-btn.r1 { background: linear-gradient(135deg, #1a6fa8, #0e5a8a); }
+        .reward-btn.r2 { background: linear-gradient(135deg, #a07b10, #7a5d0a); }
+        .reward-btn.r3 { background: linear-gradient(135deg, #8b1a8b, #6b0e6b); }
+        .reward-btn.r4 { background: linear-gradient(135deg, #2d7a1a, #1e5c10); }
+        .reward-btn.r5 { background: linear-gradient(135deg, #7a6e10, #5c5208); }
+        .reward-btn.r6 { background: linear-gradient(135deg, #8b2010, #6b1508); }
+        .reward-btn.r7 { background: linear-gradient(135deg, #1a2a8b, #101e6b); }
+
+        /* ════════════════════════════
+           SCREEN 3 — Locked codes
+        ════════════════════════════ */
+        .locked-codes-list {
+            display: flex; flex-direction: column; gap: 12px;
+            margin-bottom: 16px;
+        }
+        .locked-code-item {
+            background: #1a1f35;
+            border: 1px solid #2a3a55;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        /* diagonal stripe overlay */
+        .locked-code-item::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                -55deg,
+                transparent, transparent 8px,
+                rgba(255,255,255,0.03) 8px, rgba(255,255,255,0.03) 16px
+            );
+        }
+        .locked-code-item span {
+            font-size: 22px; color: #fff;
+            position: relative; z-index: 1;
+            font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal;
+        }
+
+        .unlock-btn-wrap { position: relative; margin: 8px 0; }
+        .unlock-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(90deg, #037AFF 1.17%, #08BAFF 98.56%);
+            border: none; border-radius: 50px;
+            color: #fff; font-size: 18px; font-weight: 800;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+        }
+        .unlock-btn:active { opacity: 0.85; transform: scale(0.98); }
+        .ad-tag-top {
+            position: absolute; top: -10px; right: -4px;
+            font-size: 11px; color: #fff;
+            padding: 0 4px;
+        }
+
+        /* ════════════════════════════
+           SCREEN 4 — Codes + Copy
+        ════════════════════════════ */
+        .codes-list {
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .code-row {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 16px 4px;
+            background: #0A0C1B;
+            border: 1px solid #FFFFFF14;
+            border-radius: 14px;
+            padding: 14px 12px;
+        }
+        .code-row:last-child { border-bottom: none; }
+        .code-text {
+            font-size: 16px; font-weight: 600; color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .copy-btn {
+            background: linear-gradient(90deg, #037AFF, #08BAFF);
+            border: none; border-radius: 50px;
+            color: #fff; font-size: 13px; font-weight: 700;
+            padding: 6px 16px; cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+            white-space: nowrap; flex-shrink: 0;
+            transition: opacity 0.15s;
+        }
+        .copy-btn:active { opacity: 0.8; }
+        .copy-btn.copied { background: #22c55e; }
+
+        .customize-wrap { position: relative; margin-top: 20px; }
+        .customize-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(90deg, #037AFF, #08BAFF);
+            border: none; border-radius: 50px;
+            color: #fff; font-size: 18px; font-weight: 800;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+        }
+        .customize-btn:active { opacity: 0.85; transform: scale(0.98); }
+    </style>
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                    <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1>Diamond Codes</h1>
+                        <div class="header-spacer"></div>
+                    </div>
+
+                    <!-- ── SCREEN 1: Intro ── -->
+                    <div class="screen active" id="screen1">
+                        <div class="intro-card">
+                            <h2>Redeem Code For Free Diamond</h2>
+                            <p>Garena FF redeem code is available here. Get today's redeem code instantly and unlock exclusive rewards
+                                without any cost.</p>
+                    
+                            <!-- Ad -->
+                            <div class="gadsbanner">
+                                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640"
+                                    data-ad-slot="7585417296" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                                <label
+                                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script> -->
+
+                                <!-- /22650303251/Display_1 -->
+                            <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                            <script>
+                                googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                            </script>
+                            </div>
+                            </div>
+                    
+                            <button class="check-code-btn" id="checkCodeBtn">Check Code</button>
+                        </div>
+                    </div>
+
+                    <!-- ── SCREEN 2: Rewards list ── -->
+                    <div class="screen" id="screen2">
+                        <div class="rewards-list">
+                            <button class="reward-btn r1" data-reward="1">Rewards 1</button>
+                            <button class="reward-btn r2" data-reward="2">Rewards 2</button>
+                            <!-- Ad -->
+                            <div class="gadsbanner">
+                                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640"
+                                    data-ad-slot="7585417296" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                                <label
+                                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script> -->
+
+                                <!-- /22650303251/Display_1 -->
+                                <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                                <script>
+                                    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                                </script>
+                                </div>
+                            </div>
+
+                            <button class="reward-btn r3" data-reward="3">Rewards 3</button>
+                            <button class="reward-btn r4" data-reward="4">Rewards 4</button>
+                            <button class="reward-btn r5" data-reward="5">Rewards 5</button>
+                            <button class="reward-btn r6" data-reward="6">Rewards 6</button>
+                            <button class="reward-btn r7" data-reward="7">Rewards 7</button>
+                        </div>
+                    </div>
+
+                    <!-- ── SCREEN 3: Locked codes ── -->
+                    <div class="screen" id="screen3">
+                        <div class="locked-codes-list">
+                            <div class="locked-code-item"><span>Code 1</span></div>
+                    
+                            <div class="unlock-btn-wrap">
+                                <span class="ad-tag-top">Ad</span>
+                                <button class="unlock-btn" id="unlockBtn">Unlock Now</button>
+                            </div>
+                    
+                            <div class="locked-code-item"><span>Code 2</span></div>
+                        </div>
+
+                        <div class="gadsbanner">
+                            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                                data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                            <label
+                                style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script> -->
+
+                            <!-- /22650303251/Display_1 -->
+                            <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                            <script>
+                                googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                            </script>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── SCREEN 4: Codes with Copy ── -->
+                    <div class="screen" id="screen4">
+                        <div class="codes-list" id="codesList"></div>
+
+                        <div class="customize-wrap">
+                            <span class="ad-tag-top">Ad</span>
+                            <button class="customize-btn" id="customizeBtn">Done</button>
+                        </div>
+
+                        <div class="gadsbanner">
+                            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"></ins>
+                            <label
+                                style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script> -->
+
+                            <!-- /22650303251/Display_1 -->
+                            <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                            <script>
+                                googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                            </script>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </section>
+    
+    <style>
+        @keyframes modalSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+    <!-- Ad Loading Modal -->
+    <div id="adLoaderModal" style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.65);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    ">
+        <div style="
+            background: #ffffff;
+            border: 1.5px solid #2f2f2f;
+            border-radius: 24px;
+            padding: 40px 48px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 200px;
+        ">
+            <div style="
+                width: 52px;
+                height: 52px;
+                border: 4px solid rgba(169, 210, 231, 0.2);
+                border-top-color: #08ABFD;
+                border-radius: 50%;
+                animation: modalSpin 0.8s linear infinite;
+            "></div>
+            <p style="
+                margin: 0;
+                color: #08ABFD;
+                font-family: Rubik, sans-serif;
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            ">Loading...</p>
+        </div>
+    </div>
+
+    <script>
+
+        window.adsbygoogle = window.adsbygoogle || [];
+        var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+
+        let loader;
+
+            document.addEventListener("DOMContentLoaded", function () {
+                loader = document.getElementById('adLoaderModal');
+            });
+
+                function showLoader() {
+                    loader.style.visibility = 'visible';
+                    loader.style.opacity = '1';
+                }
+
+                function hideLoader() {
+                    loader.style.visibility = 'hidden';
+                    loader.style.opacity = '0';
+                }
+
+                function goNext() {
+                    window.location.href = targetUrl;
+                }
+
+        function playGameWithAd(callback) {
+
+            showLoader();
+
+            adBreak({
+                type: 'preroll',
+                name: 'game_started',
+                beforeAd: function () {
+                    hideLoader(); 
+                },
+                adBreakDone: function () {
+                    hideLoader(); 
+                    if (typeof callback === 'function') callback();
+                }
+            });
+        }
+
+
+        /* ── Reward codes data ── */
+        const REWARD_CODES = {
+            1: ['FFICJGW9NKYT', 'FFAC2YXE6RF2', 'FF1164XNJZ2V', 'FFBBCVQZ4MWA', 'FFCMCPSBN9CU', 'FFIC33NTEUKA', 'FF9MJ31CXKRG', 'FFBBCVQZ4MWA'],
+            2: ['FFPLN3BXUCAA', 'FF7MUY4ME6SC', 'FFICJGW9NKYT', 'FF1164XNJZ2V', 'FFBBCVQZ4MWA', 'FFAC2YXE6RF2', 'FFIC33NTEUKA', 'FF9MJ31CXKRG'],
+            3: ['FFCMCPSBN9CU', 'FF7MUY4ME6SC', 'FFICJGW9NKYT', 'FFAC2YXE6RF2', 'FF1164XNJZ2V', 'FFBBCVQZ4MWA', 'FFPLN3BXUCAA', 'FFIC33NTEUKA'],
+            4: ['FF9MJ31CXKRG', 'FFPLN3BXUCAA', 'FFICJGW9NKYT', 'FFAC2YXE6RF2', 'FFCMCPSBN9CU', 'FF1164XNJZ2V', 'FFBBCVQZ4MWA', 'FFIC33NTEUKA'],
+            5: ['FFIC33NTEUKA', 'FF7MUY4ME6SC', 'FFICJGW9NKYT', 'FFAC2YXE6RF2', 'FF1164XNJZ2V', 'FFBBCVQZ4MWA', 'FFCMCPSBN9CU', 'FF9MJ31CXKRG'],
+            6: ['FF1164XNJZ2V', 'FFPLN3BXUCAA', 'FFICJGW9NKYT', 'FFBBCVQZ4MWA', 'FFAC2YXE6RF2', 'FFCMCPSBN9CU', 'FFIC33NTEUKA', 'FF7MUY4ME6SC'],
+            7: ['FFBBCVQZ4MWA', 'FF9MJ31CXKRG', 'FFICJGW9NKYT', 'FFAC2YXE6RF2', 'FFCMCPSBN9CU', 'FF1164XNJZ2V', 'FFPLN3BXUCAA', 'FFIC33NTEUKA'],
+        };
+
+        let selectedReward = 1;
+
+        /* ── Screen switcher ── */
+        function showScreen(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + n).classList.add('active');
+        }
+
+        /* ── Screen switcher — reload ads fresh every time a screen becomes visible ── */
+        function showScreen(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById('screen' + n);
+            screen.classList.add('active');
+ 
+            // Replace each ad slot with a fresh <ins> clone and push a new ad
+            screen.querySelectorAll('.gadsbanner').forEach(function (banner) {
+                const oldIns = banner.querySelector('.adsbygoogle');
+                if (!oldIns) return;
+ 
+                // Clone the original ins attributes onto a brand new element
+                const newIns = document.createElement('ins');
+                newIns.className        = 'adsbygoogle';
+                newIns.style.display    = 'block';
+                newIns.dataset.adClient = oldIns.dataset.adClient;
+                newIns.dataset.adSlot   = oldIns.dataset.adSlot;
+                newIns.dataset.adFormat = 'auto';
+                newIns.dataset.fullWidthResponsive = 'true';
+ 
+                oldIns.replaceWith(newIns);
+ 
+                try {
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {}
+            });
+        }
+
+        /* ── Screen 1 → 2 ── */
+        document.getElementById('checkCodeBtn').addEventListener('click', () => showScreen(2));
+
+        /* ── Screen 2 → 3 (reward selected) ── */
+        document.querySelectorAll('.reward-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                selectedReward = parseInt(this.dataset.reward);
+                showScreen(3);
+            });
+        });
+
+        /* ── Screen 3 → 4 (unlock with ad) ── */
+        document.getElementById('unlockBtn').addEventListener('click', function () {
+                playGameWithAd(function () {
+                    buildCodesList(selectedReward);
+                    showScreen(4);
+                });
+            });
+
+        /* ── Build codes list for screen 4 ── */
+        function buildCodesList(reward) {
+            const codes = REWARD_CODES[reward] || REWARD_CODES[1];
+            const list  = document.getElementById('codesList');
+            list.innerHTML = '';
+            codes.forEach(code => {
+                const row = document.createElement('div');
+                row.className = 'code-row';
+                row.innerHTML = `
+                    <span class="code-text">${code}</span>
+                    <button class="copy-btn" data-code="${code}">Copy</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        /* ── Copy button (delegated) ── */
+        document.getElementById('codesList').addEventListener('click', function (e) {
+            const btn = e.target.closest('.copy-btn');
+            if (!btn) return;
+            const code = btn.dataset.code;
+            navigator.clipboard.writeText(code).catch(() => {
+                /* fallback for WebView */
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            });
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+
+        /* ── Customize Now ── */
+        document.getElementById('customizeBtn').addEventListener('click', () =>
+                playGameWithAd(function () {
+                    window.location.href = 'home.html';
+                }));
+
+        /* ── Back button: go to previous screen ── */
+        document.getElementById('backButton').addEventListener('click', function () {
+            const active = document.querySelector('.screen.active');
+            const n = parseInt(active.id.replace('screen', ''));
+            if (n > 1) showScreen(n - 1);
+            else window.history.back();
+        });
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+</html>

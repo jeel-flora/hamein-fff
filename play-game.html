@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Play Game</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+
+    <style>
+        /* ── Grid ── */
+        .grid-wrapper { flex: 1; padding: 16px; }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        /* ── Cell base ── */
+        .cell {
+            aspect-ratio: 1;
+            background: #191E2E;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.15s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Tap to Play label */
+        .cell .tap-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: Rubik, sans-serif;
+            line-height: 1.35;
+            margin-top: 3px;
+        }
+
+        /* Pulse animation on unplayed cells */
+        .cell:not(.revealed)::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            animation: cellPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes cellPulse {
+            0%, 100% { opacity: 0; }
+            50%       { opacity: 1; }
+        }
+
+        .cell:active:not(.revealed) { transform: scale(0.92); }
+
+        /* Revealed states */
+        .cell.revealed {
+            cursor: default;
+            background: #0d1020;
+        }
+        .cell.revealed::after { display: none; }
+        .cell.revealed img {
+            width: 65%;
+            height: 65%;
+            object-fit: contain;
+        }
+
+        /* Popup */
+        .popup-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.72);
+            z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+            visibility: hidden; opacity: 0; pointer-events: none;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .popup-overlay.show { visibility: visible; opacity: 1; pointer-events: all; }
+        .popup-box {
+            background: #12192e;
+            border: 1.5px solid #2a3a5a;
+            border-radius: 24px;
+            padding: 36px 28px 28px;
+            text-align: center; width: 88%; max-width: 320px;
+        }
+        .popup-box h2 { font-size: 24px; font-weight: 800; color: #fff; margin: 0 0 10px; }
+        .popup-box p  { font-size: 15px; color: #c0c8d8; margin: 0 0 24px; }
+        .popup-ok-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(90deg, #037AFF, #08BAFF);
+            border: none; border-radius: 50px;
+            color: #fff; font-size: 17px; font-weight: 700;
+            cursor: pointer; font-family: Rubik, sans-serif;
+        }
+        .popup-ok-btn:active { opacity: 0.85; transform: scale(0.98); }
+    </style>
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                    <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1>Play Game</h1>
+                        <div class="coin-badge">
+                            <img src="assets/icons/diamond.png" alt="diamond" loading="lazy"/>
+                            <div class="divider"></div>
+                            <span id="coinDisplay">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Game Grid -->
+                    <div class="grid-wrapper">
+                        <div class="game-grid" id="gameGrid"></div>
+                    </div>
+
+                    <!-- Ad -->
+                    <div class="gadsbanner">
+                        <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640"
+                            data-ad-slot="7585417296" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                        <label style="display:block;margin:0 auto;width:fit-content;letter-spacing:4px;color:rgb(65,77,101);font:400 9px/2 Arial,sans-serif;opacity:0.7;">ADVERTISEMENT</label>
+                        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+
+                        <!-- /22650303251/Display_1 -->
+                    <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                    <script>
+                        googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                    </script>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <h2 id="popupTitle">Ohh no!!</h2>
+            <p  id="popupMsg">Better luck next time.</p>
+            <button class="popup-ok-btn" id="popupOkBtn">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_CELLS    = 25;
+        const BOMB_COUNT     = 12;  // 12 bombs, 13 diamonds — 50/50 per tap
+        const DIAMOND_REWARD = 10;
+        const STORAGE_KEY    = 'coins';
+
+        let coins       = parseInt(localStorage.getItem(STORAGE_KEY) || '0');
+        let gameActive  = false;
+        let revealed    = [];
+        let boardLayout = [];
+        let sessionWins = 0;
+
+        const grid        = document.getElementById('gameGrid');
+        const overlay     = document.getElementById('popupOverlay');
+        const popupTitle  = document.getElementById('popupTitle');
+        const popupMsg    = document.getElementById('popupMsg');
+        const okBtn       = document.getElementById('popupOkBtn');
+
+        /* ── Coin display ── */
+        function updateCoins() {
+            coins = parseInt(localStorage.getItem(STORAGE_KEY) || '0');
+            document.getElementById('coinDisplay').textContent = coins;
+        }
+
+        /* ── Build board ── */
+        function buildBoard() {
+            boardLayout = Array(TOTAL_CELLS).fill('diamond');
+            const bombs = [];
+            while (bombs.length < BOMB_COUNT) {
+                const i = Math.floor(Math.random() * TOTAL_CELLS);
+                if (!bombs.includes(i)) bombs.push(i);
+            }
+            bombs.forEach(i => { boardLayout[i] = 'bomb'; });
+        }
+
+        /* ── Render grid ── */
+        function renderGrid() {
+            grid.innerHTML = '';
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.dataset.index = i;
+
+                if (revealed.includes(i)) {
+                    cell.classList.add('revealed', boardLayout[i]);
+                    const img = document.createElement('img');
+                    img.src = boardLayout[i] === 'diamond'
+                        ? 'assets/icons/diamond.png'
+                        : 'assets/icons/bomb.png';
+                    cell.appendChild(img);
+                } else {
+                    cell.innerHTML = '<span class="tap-label">Tap<br /> to<br /> Play</span>';
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        /* ── Start / reset game ── */
+        function startGame() {
+            gameActive  = true;
+            revealed    = [];
+            sessionWins = 0;
+            buildBoard();
+            renderGrid();
+        }
+
+        /* ── Cell tap ── */
+        grid.addEventListener('click', function (e) {
+            if (!gameActive) return;
+            const cell = e.target.closest('.cell');
+            if (!cell || cell.classList.contains('revealed')) return;
+
+            const idx  = parseInt(cell.dataset.index);
+            const type = boardLayout[idx];
+            revealed.push(idx);
+            cell.classList.add('revealed', type);
+            cell.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = type === 'diamond' ? 'assets/icons/diamond.png' : 'assets/icons/bomb.png';
+            cell.appendChild(img);
+
+            if (type === 'bomb') {
+                gameActive = false;
+                setTimeout(() => showPopup('lose'), 400);
+            } else {
+                sessionWins++;
+                const earned = sessionWins * DIAMOND_REWARD;
+                /* Add coins immediately on each diamond tap */
+                coins = parseInt(localStorage.getItem(STORAGE_KEY) || '0') + DIAMOND_REWARD;
+                localStorage.setItem(STORAGE_KEY, coins);
+                updateCoins();
+            }
+        });
+
+        /* ── Popup ── */
+        function showPopup(result, earned) {
+            if (result === 'win') {
+                popupTitle.textContent = 'You Won! 🎉';
+                popupMsg.textContent   = 'You collected +' + earned + ' diamonds!';
+            } else {
+                popupTitle.textContent = 'Ohh no!!';
+                popupMsg.textContent   = sessionWins > 0
+                    ? 'Hit a bomb! But you kept +' + (sessionWins * DIAMOND_REWARD) + ' diamonds earned so far.'
+                    : 'Hit a bomb! Better luck next time.';
+            }
+            overlay.classList.add('show');
+        }
+
+        /* ── OK / Play Again ── */
+        okBtn.addEventListener('click', function () {
+            overlay.classList.remove('show');
+            startGame();
+        });
+
+        overlay.addEventListener('click', function (e) {
+            if (e.target === this) okBtn.click();
+        });
+
+        /* ── Back button ── */
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+
+        /* ── Init ── */
+        updateCoins();
+        startGame(); // game starts immediately on load
+    </script>
+
+    <script src="css/global-fix.js"></script>
+</body>
+</html>

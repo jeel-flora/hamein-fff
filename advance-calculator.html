@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Advanced Calculator</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"   crossorigin="anonymous"></script>
+    <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+    <style>
+        .section-title {
+            font-size: 14px; font-weight: 700; color: #fff;
+            margin: 20px 0 12px; padding-bottom: 8px;
+            border-bottom: 1px solid #1a2340;
+        }
+
+        /* Result grid */
+        .result-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .result-card.highlight { border-color: #08ABFD; }
+        .result-card.highlight .result-value { color: #4cff91; }
+
+        /* Full-width result card */
+        .result-card-full {
+            background: #151828; border: 1px solid #1e2d45;
+            border-radius: 16px; padding: 20px 16px; text-align: center;
+            margin-bottom: 10px;
+        }
+        .result-card-full .result-label { font-size: 15px; color: #8899bb; margin-bottom: 10px; }
+        .result-card-full .result-value { font-size: 32px; font-weight: 800; color: #08ABFD; }
+
+    </style>
+</head>
+<body>
+    <section><main><div class="main_div"><div class="fff_game_section">
+
+        <div class="header">
+            <div class="back-btn" id="backButton"><img src="assets/images/left-arrow.webp" alt="Back"></div>
+            <h1>Advanced Calculator</h1>
+            <div class="header-spacer"></div>
+        </div>
+
+        <div class="content">
+            <div class="desc-block">
+                <p>Advanced mode calculates your total diamonds including all membership bonuses, weekly memberships, and top-up bonuses — all in one place.</p>
+            </div>
+
+            <div class="gadsbanner">
+                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                    data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                <label
+                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script> -->
+
+                <!-- /22650303251/Display_1 -->
+                <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                <script>
+                    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                </script>
+                </div>
+            </div>
+
+            <!-- Base top-up -->
+            <p class="section-title">💎 Base Top-Up</p>
+            <div class="input-group">
+                <span class="input-label">Diamonds to Top-Up</span>
+                <input type="number" class="calc-input" id="adv-diamonds" placeholder="e.g. 500" min="0">
+            </div>
+
+            <!-- Membership bonuses -->
+            <p class="section-title">🎖️ Membership Bonuses</p>
+            <div class="input-group">
+                <span class="input-label">Weekly Membership Bonus (%)</span>
+                <input type="number" class="calc-input" id="adv-weekly" placeholder="e.g. 100" min="0" max="200">
+            </div>
+            <div class="input-group">
+                <span class="input-label">Monthly Membership Bonus (%)</span>
+                <input type="number" class="calc-input" id="adv-monthly" placeholder="e.g. 50" min="0" max="200">
+            </div>
+
+            <!-- Top-up bonus -->
+            <p class="section-title">🎁 Top-Up Event Bonus</p>
+            <div class="input-group">
+                <span class="input-label">Top-Up Bonus (%)</span>
+                <input type="number" class="calc-input" id="adv-topup" placeholder="e.g. 20" min="0" max="200">
+            </div>
+            <div class="input-group">
+                <span class="input-label">First Top-Up Bonus (diamonds)</span>
+                <input type="number" class="calc-input" id="adv-firstbonus" placeholder="e.g. 100" min="0">
+            </div>
+
+            <button class="calc-btn" id="calc-btn">Calculate</button>
+
+            <!-- Results -->
+            <div class="result-card-full">
+                <div class="result-label">Total Diamonds You Receive</div>
+                <div class="result-value" id="adv-total">0 💎</div>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="result-label">Base Diamonds</div>
+                    <div class="result-value" id="adv-base-show">0 💎</div>
+                </div>
+                <div class="result-card highlight">
+                    <div class="result-label">Total Bonus</div>
+                    <div class="result-value" id="adv-bonus">+0 💎</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Est. USD Cost</div>
+                    <div class="result-value" id="adv-cost">$0</div>
+                </div>
+                <div class="result-card highlight">
+                    <div class="result-label">Value Gained</div>
+                    <div class="result-value" id="adv-savings">+$0</div>
+                </div>
+            </div>
+        </div>
+
+    </div></div></main></section>
+
+    <script>
+        const USD_PER_DIAMOND = 0.013;
+
+        document.getElementById('calc-btn').addEventListener('click', function () {
+            const input = document.getElementById('adv-diamonds').value.trim();
+
+            if (input === '' || parseFloat(input) <= 0) {
+                alert('Please enter diamonds to top-up');
+                return;
+            }
+
+            const base = parseFloat(input);
+            const weekly = parseFloat(document.getElementById('adv-weekly').value) || 0;
+            const monthly = parseFloat(document.getElementById('adv-monthly').value) || 0;
+            const topup = parseFloat(document.getElementById('adv-topup').value) || 0;
+            const firstBonus = parseFloat(document.getElementById('adv-firstbonus').value) || 0;
+
+            const pctBonus = Math.round(base * (weekly + monthly + topup) / 100);
+            const totalBonus = pctBonus + firstBonus;
+            const total = base + totalBonus;
+            const baseCost = parseFloat((base * USD_PER_DIAMOND).toFixed(2));
+            const valueGained = parseFloat((totalBonus * USD_PER_DIAMOND).toFixed(2));
+
+            document.getElementById('adv-total').textContent = total.toLocaleString() + ' 💎';
+            document.getElementById('adv-base-show').textContent = base.toLocaleString() + ' 💎';
+            document.getElementById('adv-bonus').textContent = '+' + totalBonus.toLocaleString() + ' 💎';
+            document.getElementById('adv-cost').textContent = '$' + baseCost.toFixed(2);
+            document.getElementById('adv-savings').textContent = '+$' + valueGained.toFixed(2);
+
+            setTimeout(() => {
+                document.querySelector('.result-card-full').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 200);
+        });
+
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+    </script>
+<script src="css/global-fix.js"></script>
+</body>
+</html>

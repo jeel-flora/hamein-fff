@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Pet Details</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                    <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1 id="petTitle">Loading...</h1>
+                        <div class="header-spacer"></div>
+                    </div>
+
+                    <!-- Showcase -->
+                    <div class="showcase-wrapper">
+                        <img id="pet-img" class="gun-showcase-img" src="" alt="Gun">
+                        <div class="glow-ring"><img src="assets/images/select_img.webp" alt="select" loading="lazy"> </div>
+                    </div>
+
+                    <!-- Ad -->
+                    <div class="gadsbanner">
+                        <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                            data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                        <label
+                            style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script> -->
+
+                        <!-- /22650303251/Display_1 -->
+                    <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                    <script>
+                        googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                    </script>
+                    </div>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="description" id="pet-story">Loading...</p>
+
+                    <!-- Claim Now -->
+                    <div class="claim-wrap">
+                        <span class="ad-tag">Ad</span>
+                        <a href="level.html" class="claim-btn" id="claimBtn">Claim Now</a>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </section>
+
+     <style>
+        @keyframes modalSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+    <!-- Ad Loading Modal -->
+    <div id="adLoaderModal" style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.65);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    ">
+        <div style="
+            background: #ffffff;
+            border: 1.5px solid #2f2f2f;
+            border-radius: 24px;
+            padding: 40px 48px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 200px;
+        ">
+            <div style="
+                width: 52px;
+                height: 52px;
+                border: 4px solid rgba(169, 210, 231, 0.2);
+                border-top-color: #08ABFD;
+                border-radius: 50%;
+                animation: modalSpin 0.8s linear infinite;
+            "></div>
+            <p style="
+                margin: 0;
+                color: #08ABFD;
+                font-family: Rubik, sans-serif;
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            ">Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("backButton").addEventListener("click", function () {
+            window.history.back();
+        });
+
+        const petsdes = {
+            beanie: {
+                title: "Dr. Beanie",
+                img: "pet_beanie_sub",
+                story: "The AUG is a balanced assault rifle that comes with a built-in scope. It offers stable recoil and reliable accuracy, making it effective in mid-to-long range fights. A great choice for players who prefer consistency."
+            },
+            yeti: {
+                title: "Yeti",
+                img: "pet_yeti_sub",
+                story: "The AK is a powerful rifle with very high damage per bullet. However, it has heavy recoil, which makes it difficult to control. Skilled players can use it to dominate close and mid-range combat."
+            },
+            kactus: {
+                title: "Kactus",
+                img: "pet_kactus_sub",
+                story: "The CG15 is a futuristic weapon with a unique charge-shot system. Holding the trigger charges up a powerful shot that deals massive damage. Best used for ambushes or surprise attacks."
+            },
+            fang: {
+                title: "Fang",
+                img: "pet_fang_sub",
+                story: "The FAMAS fires in three-round bursts, giving it excellent accuracy in mid-range battles. If all shots connect, it can shred opponents quickly. It's less effective in close combat compared to automatics."
+            },
+            hoot: {
+                title: "Hoot",
+                img: "pet_hoot_sub",
+                story: "The AN94 fires a quick double-bullet burst when you first pull the trigger. This opening burst is strong for headshots, but the gun feels less stable in long sprays compared to other rifles."
+            },
+            finn: {
+                title: "Finn",
+                img: "pet_finn_sub",
+                story: "The Groza is one of the most powerful rifles in Free Fire, available only through airdrops. It has high damage, low recoil, and excellent all-round stats, making it deadly in all ranges."
+            },
+            arvon: {
+                title: "Arvon",
+                img: "pet_arvon_sub",
+                story: "The SCAR is a well-rounded rifle that is stable, accurate, and easy to control. While not the strongest, its reliability makes it perfect for beginners and consistent players alike."
+            },
+            zasil: {
+                title: "Zasil",
+                img: "pet_zasil_sub",
+                story: "The M4A1 is a versatile and dependable rifle. With high accuracy, good range, and support for multiple attachments, it's a safe choice for players who like balanced performance across fights."
+            },
+            night_panther: {
+                title: "Night Panther",
+                img: "pet_night_panther_sub",
+                story: "Weapons in games are tools used for combat, ranging from firearms and melee weapons to futuristic or fantasy-inspired gear. Each weapon has unique stats, abilities, and styles, allowing players to customize their approach to battles and strategies."
+            },
+            spirit_fox: {
+                title: "Spirit Fox",
+                img: "pet_spirit_fox_sub",
+                story: "Weapons in games are tools used for combat, ranging from firearms and melee weapons to futuristic or fantasy-inspired gear. Each weapon has unique stats, abilities, and styles, allowing players to customize their approach to battles and strategies."
+            },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const name   = params.get("name");
+        const pet    = petsdes[name];
+
+        if (pet) {
+            document.getElementById("petTitle").textContent    = pet.title;
+            document.getElementById("pet-img").src             = `assets/images/petsskinsub/${pet.img}.webp`;
+            document.getElementById("pet-story").textContent   = pet.story;
+
+            const claimBtn = document.getElementById("claimBtn");
+            const targetUrl = `level.html?name=${name}`;
+            claimBtn.href = targetUrl;
+
+            claimBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const loader = document.getElementById('adLoaderModal');
+                let adStarted = false;
+                let adFinished = false;
+
+                function showLoader() {
+                    loader.style.visibility = 'visible';
+                    loader.style.opacity = '1';
+                }
+
+                function hideLoader() {
+                    loader.style.visibility = 'hidden';
+                    loader.style.opacity = '0';
+                }
+
+                function goNext() {
+                    if (!adFinished) {
+                        adFinished = true;
+                        window.location.href = targetUrl;
+                    }
+                }
+
+                showLoader();
+
+                const fallbackTimer = setTimeout(() => {
+                    if (!adStarted) {
+                        hideLoader();
+                        goNext();
+                    }
+                }, 4000);
+
+                adBreak({
+                    type: 'preroll',
+                    name: 'claim_now',
+
+                    beforeAd: function () {
+                        adStarted = true;
+                        clearTimeout(fallbackTimer);
+                        hideLoader();
+                    },
+                    adBreakDone: function () {
+                        clearTimeout(fallbackTimer);
+                        hideLoader();
+                        goNext();
+                    }
+                });
+            });
+        } else {
+            document.getElementById("petTitle").textContent = "Pet Details";
+            document.getElementById("pet-story").textContent = "Pet details not found.";
+        }
+
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+</html>

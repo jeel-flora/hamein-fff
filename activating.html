@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Activating</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+
+    <style>
+        /* ── Step 1: Congrats section ── */
+        .congrats-section {
+            margin: 14px 16px 0;
+            text-align: center;
+        }
+
+        .congrats-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .congrats-section p {
+            font-size: 16px;
+            font-weight: 300;
+            color: #c0c8d8;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            text-wrap: auto;
+        }
+
+        /* ── Step 2: Input section ── */
+        .input-section {
+            margin: 0px 16px 0;
+            display: block;
+        }
+
+        .input-section .input-desc {
+            font-size: 15px;
+            color: #c0c8d8;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            text-wrap: auto;
+        }
+
+        .player-input {
+            width: 100%;
+            padding: 16px 18px;
+            background: #151828;
+            border: 1px solid #2a3a55;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-family: 'Rubik', sans-serif;
+            outline: none;
+        }
+
+        .player-input::placeholder { color: #555e7a; }
+        .player-input:focus { border-color: #08ABFD; }
+
+        /* ── Buttons ── */
+        .btn-wrap {
+            margin: 20px 16px 0;
+            position: relative;
+        }
+
+        .main-action-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #037AFF 1%, #08BAFF 99%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+            display: block;
+            text-align: center;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .main-action-btn:active { opacity: 0.85; transform: scale(0.98); }
+
+        .main-action-btn:disabled {
+            background: linear-gradient(90deg, #1a4a80, #0a6090);
+            color: #667;
+            cursor: not-allowed;
+        }
+
+        .ad-tag {
+            position: absolute;
+            top: -10px;
+            right: -4px;
+            font-size: 11px;
+            padding: 0 4px;
+        }
+
+        /* ── Popup overlay ── */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: transparent;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .popup-overlay.show {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-box {
+            background: #0A0C1B;
+            border: 1px solid #FFFFFF66;
+            border-radius: 20px;
+            padding: 32px 24px 24px;
+            text-align: center;
+            width: 88%;
+            max-width: 360px;
+        }
+
+        .popup-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .popup-box p {
+            font-size: 14px;
+            color: #8899bb;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .popup-claim-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #037AFF 1%, #08BAFF 99%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .popup-claim-btn:active { opacity: 0.85; transform: scale(0.98); }
+    </style>
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                     <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1>Activating</h1>
+                    </div>
+
+
+                    <!-- Gun Showcase -->
+                    <div class="showcase-wrapper">
+                        <img id="gun-img" class="gun-showcase-img" src="" alt="Gun">
+                        <div class="glow-ring"><img src="assets/images/select_img.webp" alt="select" loading="lazy"> </div>
+                    </div>
+
+                    <!-- Ad -->
+                    <div class="gadsbanner">
+                        <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                            data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                        <label
+                            style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script> -->
+                        <!-- /22650303251/Display_1 -->
+                    <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                    <script>
+                        googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                    </script>
+                    </div>
+                    </div>
+
+                    <!-- Step 1: Congratulations -->
+                    <div class="congrats-section">
+                        <h2>Congratulations</h2>
+                        <p>Your skin has been activated successfully<br><br>Enter your player ID to claim your reward quickly and securely.</p>
+                    </div>
+
+                    <!-- Step 2: Input (hidden until btn click) -->
+                    <div class="input-section">
+                        <input type="text" class="player-input" id="playerIdInput" placeholder="Enter your player id here">
+                    </div>
+
+                    <!-- Button -->
+                    <div class="btn-wrap" id="btnWrap">
+                        <button class="main-action-btn" id="mainBtn">
+    Enter Player ID
+    <span class="ad-tag">Ad</span>
+</button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Congratulations Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <h2>Congratulations!</h2>
+            <p>Your reward will arrive in your collection within 24 hours.</p>
+            <button class="popup-claim-btn" id="popupClaimBtn">Done</button>
+        </div>
+    </div>
+
+
+     <style>
+        @keyframes modalSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+    <!-- Ad Loading Modal -->
+    <div id="adLoaderModal" style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.65);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    ">
+        <div style="
+            background: #ffffff;
+            border: 1.5px solid #2f2f2f;
+            border-radius: 24px;
+            padding: 40px 48px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 200px;
+        ">
+            <div style="
+                width: 52px;
+                height: 52px;
+                border: 4px solid rgba(169, 210, 231, 0.2);
+                border-top-color: #08ABFD;
+                border-radius: 50%;
+                animation: modalSpin 0.8s linear infinite;
+            "></div>
+            <p style="
+                margin: 0;
+                color: #08ABFD;
+                font-family: Rubik, sans-serif;
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            ">Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        /* ── Back button ── */
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+
+        window.adsbygoogle = window.adsbygoogle || [];
+        var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+
+        /* ── Load gun image from query param ── */
+        const params = new URLSearchParams(window.location.search);
+        const gunName = params.get('name');
+
+        const gunImgMap = {
+            m500: { folder: "gunskinsub", img: "weapon_m500_sub" },
+            dessart: { folder: "gunskinsub", img: "weapon_desert_angle_sub" },
+            mp40: { folder: "gunskinsub", img: "weapon_mp40_sub" },
+            m1014: { folder: "gunskinsub", img: "weapon_m1014_sub" },
+            sks: { folder: "gunskinsub", img: "weapon_sks_sub" },
+            groza: { folder: "gunskinsub", img: "weapon_groza_sub" },
+            aug: { folder: "gunskinsub", img: "weapon_aug_sub" },
+            m4a1: { folder: "gunskinsub", img: "weapon_m4a1_sub" },
+            ak47: { folder: "gunskinsub", img: "weapon_ak47_sub" },
+            m10141: { folder: "gunskinsub", img: "weapon_m10141_sub" },
+            mp5: { folder: "gunskinsub", img: "weapon_mp5_sub" },
+            xm8: { folder: "gunskinsub", img: "weapon_xm8_sub" },
+
+            // pets
+            beanie: { folder: "petsskinsub", img: "pet_beanie_sub" },
+            yeti: { folder: "petsskinsub", img: "pet_yeti_sub" },
+            kactus: { folder: "petsskinsub", img: "pet_kactus_sub" },
+            fang: { folder: "petsskinsub", img: "pet_fang_sub" },
+            hoot: { folder: "petsskinsub", img: "pet_hoot_sub" },
+            finn: { folder: "petsskinsub", img: "pet_finn_sub" },
+            arvon: { folder: "petsskinsub", img: "pet_arvon_sub" },
+            zasil: { folder: "petsskinsub", img: "pet_zasil_sub" },
+            night_panther: { folder: "petsskinsub", img: "pet_night_panther_sub" },
+            spirit_fox: { folder: "petsskinsub", img: "pet_spirit_fox_sub" },
+
+            // vehicle
+            beasport_carnie: { folder: "vehicleskinsub", img: "vehicle_sport_car_sub" },
+            amphibian: { folder: "vehicleskinsub", img: "vehicle_amphibian_sub" },
+            monster_truck: { folder: "vehicleskinsub", img: "vehicle_monster_truck_sub" },
+            jeep: { folder: "vehicleskinsub", img: "vehicle_jeep_sub" },
+            van: { folder: "vehicleskinsub", img: "vehicle_van_sub" },
+            jeep1: { folder: "vehicleskinsub", img: "vehicle_jeep1_sub" },
+
+            // parachutes
+            apocalypse: { folder: "parachuteskinsub", img: "parachute_apocalypse_sub" },
+            victory_strike: { folder: "parachuteskinsub", img: "parachute_victory_strike_sub" },
+            dragon_slayor: { folder: "parachuteskinsub", img: "parachute_dragon_slayor_sub" },
+            hip_hop: { folder: "parachuteskinsub", img: "parachute_hip_hop_sub" },
+            winerlands: { folder: "parachuteskinsub", img: "parachute_winerlands_sub" },
+            santa: { folder: "parachuteskinsub", img: "parachute_santa_sub" },
+
+            //characters
+            morse: { folder: "characterskinsub", img: "char_morse_sub" },
+            nero: { folder: "characterskinsub", img: "char_nero_sub" },
+            rin: { folder: "characterskinsub", img: "char_rin_sub" },
+            oscar: { folder: "characterskinsub", img: "char_oscar_sub" },
+            patroa: { folder: "characterskinsub", img: "char_patroa_sub" },
+            chrono: { folder: "characterskinsub", img: "char_chrono_sub" },
+            dbee: { folder: "characterskinsub", img: "char_dbee_sub" },
+            dimitri: { folder: "characterskinsub", img: "char_dimitri_sub" },
+            jbiebs: { folder: "characterskinsub", img: "char_jbiebs_sub" },
+            kenta: { folder: "characterskinsub", img: "char_kenta_sub" },
+            leon: { folder: "characterskinsub", img: "char_leon_sub" },
+            luna: { folder: "characterskinsub", img: "char_luna_sub" },
+            maro: { folder: "characterskinsub", img: "char_maro_sub" },
+            nairi: { folder: "characterskinsub", img: "char_nairi_sub" },
+
+            //emotes
+            applause: { folder: "emoteskinsub", img: "emote_applause_sub" },
+            baby_shark: { folder: "emoteskinsub", img: "emote_baby_shark_sub" },
+            battle_dance: { folder: "emoteskinsub", img: "emote_battle_dance_sub" },
+            beg: { folder: "emoteskinsub", img: "emote_beg_sub" },
+            kick: { folder: "emoteskinsub", img: "emote_kick_sub" },
+            lets: { folder: "emoteskinsub", img: "emote_lets_sub" },
+            lol_emote: { folder: "emoteskinsub", img: "emote_lol_emote_sub" },
+            musle: { folder: "emoteskinsub", img: "emote_musle_sub" },
+            round: { folder: "emoteskinsub", img: "emote_round_sub" },
+            sick: { folder: "emoteskinsub", img: "emote_sick_sub" },
+            cry: { folder: "emoteskinsub", img: "emote_cry_sub" },
+            strength: { folder: "emoteskinsub", img: "emote_strength_sub" },
+
+            //maps
+            nexterra: { folder: "mapsub", img: "map_nexterra_sub" },
+            alpine: { folder: "mapsub", img: "map_alpine_sub" },
+            bermuda_remastered: { folder: "mapsub", img: "map_bermuda_remastered_sub" },
+            bermuda: { folder: "mapsub", img: "map_bermuda_sub" },
+            purgatory: { folder: "mapsub", img: "map_purgatory_sub" },
+            kalahari: { folder: "mapsub", img: "map_kalahari_sub" },
+
+            //bundles
+            red_criminal: { folder: "bundlesskinsub", img: "bundle_red_criminal_sub" },
+            sakura: { folder: "bundlesskinsub", img: "bundle_sakura_sub" },
+            bunny: { folder: "bundlesskinsub", img: "bundle_bunny_sub" },
+            hip_hop: { folder: "bundlesskinsub", img: "bundle_hip_hop_sub" },
+            green_criminal: { folder: "bundlesskinsub", img: "bundle_green_criminal_sub" },
+            thiva: { folder: "bundlesskinsub", img: "bundle_thiva_sub" },
+        };
+
+        if (gunName && gunImgMap[gunName]) {
+            const data = gunImgMap[gunName];
+            document.getElementById("gun-img").src =
+                `assets/images/${data.folder}/${data.img}.webp`;
+        }
+
+        /* ── Step logic ── */
+
+        const mainBtn = document.getElementById('mainBtn');
+        const input = document.getElementById('playerIdInput');
+        const loader = document.getElementById('adLoaderModal');
+        const overlay = document.getElementById('popupOverlay');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 2000);
+        }
+
+        function showLoader() {
+            loader.style.visibility = 'visible';
+            loader.style.opacity = '1';
+        }
+
+        function hideLoader() {
+            loader.style.visibility = 'hidden';
+            loader.style.opacity = '0';
+        }
+
+        function showPopup() {
+            overlay.classList.add('show');
+            mainBtn.disabled = false;
+        }
+
+        mainBtn.addEventListener('click', function () {
+            const val = input.value.trim();
+
+            if (!val) {
+                alert("Please enter Player ID");
+                input.focus();
+                return;
+            }
+
+            mainBtn.disabled = true;
+            showLoader();
+
+            let adStarted = false;
+            let done = false;
+
+            function finish() {
+                if (!done) {
+                    done = true;
+                    hideLoader();
+                    showPopup();
+                }
+            }
+
+            const fallback = setTimeout(() => {
+                if (!adStarted) finish();
+            }, 4000);
+
+            adBreak({
+                type: 'preroll',
+                name: 'add_now',
+
+                beforeAd: function () {
+                    adStarted = true;
+                    clearTimeout(fallback);
+                    hideLoader();
+                },
+
+                adBreakDone: function () {
+                    clearTimeout(fallback);
+                    finish();
+                }
+            });
+        });
+
+        /* ── Popup Claim button ── */
+        document.getElementById('popupClaimBtn').addEventListener('click', function () {
+            overlay.classList.remove('show');
+            window.location.href = 'home.html';
+        });
+
+        /* ── Close popup on backdrop tap ── */
+        overlay.addEventListener('click', function (e) {
+            if (e.target === this) {
+                document.getElementById('popupClaimBtn').click();
+            }
+        });
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+</html>

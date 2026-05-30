@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Daily Reward</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+
+    <style>
+        /* ── Page wrapper — must be relative so popup absolute works ── */
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* ── Login banner ── */
+        .login-banner {
+            padding: 8px 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        /* ── Grid ── */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 0 12px;
+        }
+
+        /* ── Day card ── */
+        .day-card {
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .day-card:active { transform: scale(0.97); }
+
+        .day-label {
+            width: 100%;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 15px;
+            font-weight: 800;
+            font-style: italic;
+            color: #fff;
+            background: #888;
+        }
+
+        .day-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 14px 8px 10px;
+            width: 100%;
+            background: #f5f5f5;
+        }
+
+        .day-diamond { width: 44px; height: 44px; }
+
+        .day-amount {
+            font-size: 22px;
+            font-weight: 800;
+            font-style: italic;
+            color: #555;
+        }
+
+        .day-status {
+            width: 80%;
+            text-align: center;
+            padding: 6px 0;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            background: #ccc;
+            color: #666;
+            pointer-events: none;
+        }
+
+        /* claimed */
+        .day-card.claimed .day-label  { background: linear-gradient(180deg, #FE9E00 50%, #DB8900 100%); font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal; }
+        .day-card.claimed .day-body   { background: #ffffff; }
+        .day-card.claimed .day-amount { color: #4A91FF; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal; }
+        .day-card.claimed .day-status { background: #66D304; color: #fff; }
+
+        /* claimable */
+        .day-card.claimable .day-label  { background: #66D304; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal; }
+        .day-card.claimable .day-body   { background: #ffffff; }
+        .day-card.claimable .day-amount { color: #4A91FF; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal; }
+        .day-card.claimable .day-status { background: linear-gradient(180deg, #FE9E00 50%, #DB8900 100%); color: #fff; }
+
+        /* locked */
+        .day-card.locked { opacity: 0.75; cursor: default; }
+        .day-card.locked .day-label  { background: #888; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal;}
+        .day-card.locked .day-body   { background: #e8e8e8; }
+        .day-card.locked .day-amount { color: #999; font-family: "Carter One", sans-serif; font-weight: 400; font-style: normal; }
+        .day-card.locked .day-status { background: #555; color: #bbb; }
+
+    </style>
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                    <div class="fff_game_section">
+
+                        <!-- Header -->
+                        <div class="header">
+                            <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                            <h1>Daily Reward</h1>
+                            <div class="coin-badge">
+                                <img src="assets/icons/diamond.png" alt="diamond" loading="lazy" />
+                                <div class="coin-divider"></div>
+                                <span id="coinDisplay">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Login Banner -->
+                        <!-- <div class="login-banner">Note:- Login daily to collect increasing rewards</div> -->
+
+                        <div class="gadsbanner">
+                            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                                data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                            <label
+                                style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script> -->
+
+                            <!-- /22650303251/Display_1 -->
+                        <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                        <script>
+                            googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                        </script>
+                        </div>
+                        </div>
+
+                        <!-- Days Grid -->
+                        <div class="days-grid" id="daysGrid"></div>
+
+                    </div>
+            </div>
+        </main>
+    </section>
+
+
+    <!-- Popup — directly on body, position:fixed covers full viewport -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <h2>Reward Claimed 🎉</h2>
+            <p id="popupMsg">You received 20 diamonds</p>
+            <button class="popup-ok-btn" id="popupOkBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const DAYS = [
+            { day: 1,  diamonds: 10   },
+            { day: 2,  diamonds: 20   },
+            { day: 3,  diamonds: 40   },
+            { day: 4,  diamonds: 80   },
+            { day: 5,  diamonds: 160  },
+            { day: 6,  diamonds: 320  },
+            { day: 7,  diamonds: 640  },
+            { day: 8,  diamonds: 1280 },
+            { day: 9,  diamonds: 2560 },
+        ];
+
+        const STORAGE_KEY_CLAIMED = 'dailyRewardClaimedDays';
+        const STORAGE_KEY_LAST    = 'dailyRewardLastClaim';
+        const STORAGE_KEY_STREAK  = 'dailyRewardStreak';
+        const STORAGE_KEY_COINS   = 'coins';
+
+        let claimedDays = JSON.parse(localStorage.getItem(STORAGE_KEY_CLAIMED) || '[]');
+        let streak      = parseInt(localStorage.getItem(STORAGE_KEY_STREAK) || '0');
+        let lastClaim   = localStorage.getItem(STORAGE_KEY_LAST) || null;
+        let coins       = parseInt(localStorage.getItem(STORAGE_KEY_COINS) || '0');
+
+        function isTodayClaimed() {
+            if (!lastClaim) return false;
+            return new Date(lastClaim).toDateString() === new Date().toDateString();
+        }
+
+        function getClaimableDay() {
+            if (isTodayClaimed()) return null;
+            return Math.min(streak + 1, DAYS.length);
+        }
+
+        function renderGrid() {
+            const grid      = document.getElementById('daysGrid');
+            const claimable = getClaimableDay();
+            grid.innerHTML  = '';
+
+            DAYS.forEach(({ day, diamonds }) => {
+                const isClaimed   = claimedDays.includes(day);
+                const isClaimable = claimable === day;
+                const state       = isClaimed ? 'claimed' : isClaimable ? 'claimable' : 'locked';
+                const statusText  = isClaimed ? 'Claimed' : isClaimable ? 'Claim Now' : 'Locked';
+                const diamondSrc  = (isClaimed || isClaimable)
+                    ? 'assets/icons/diamond.png'
+                    : 'assets/icons/diamond_grey.png';
+
+                grid.innerHTML += `
+                    <div class="day-card ${state}" data-day="${day}" data-diamonds="${diamonds}">
+                        <div class="day-label">Day ${day}</div>
+                        <div class="day-body">
+                            <img class="day-diamond" src="${diamondSrc}" alt="diamond" onerror="this.src='assets/icons/diamond.png'">
+                            <div class="day-amount">${diamonds}</div>
+                        </div>
+                        <div class="day-status">${statusText}</div>
+                    </div>`;
+            });
+        }
+
+        /* Delegated click on grid */
+        document.getElementById('daysGrid').addEventListener('click', function (e) {
+            const card = e.target.closest('.day-card.claimable');
+            if (!card) return;
+            claimDay(parseInt(card.dataset.day), parseInt(card.dataset.diamonds));
+        });
+
+        function claimDay(day, diamonds) {
+            if (!claimedDays.includes(day)) claimedDays.push(day);
+            streak    = day;
+            lastClaim = new Date().toISOString();
+            coins    += diamonds;
+
+            localStorage.setItem(STORAGE_KEY_CLAIMED, JSON.stringify(claimedDays));
+            localStorage.setItem(STORAGE_KEY_STREAK,  streak);
+            localStorage.setItem(STORAGE_KEY_LAST,    lastClaim);
+            localStorage.setItem(STORAGE_KEY_COINS,   coins);
+
+            updateCoinDisplay();
+            renderGrid();
+            showPopup(diamonds);
+        }
+
+        function showPopup(diamonds) {
+            document.getElementById('popupMsg').textContent = 'You received ' + diamonds + ' diamonds';
+            document.getElementById('popupOverlay').classList.add('show');
+        }
+
+        document.getElementById('popupOkBtn').addEventListener('click', function () {
+            document.getElementById('popupOverlay').classList.remove('show');
+        });
+
+        document.getElementById('popupOverlay').addEventListener('click', function (e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        function updateCoinDisplay() {
+            document.getElementById('coinDisplay').textContent = coins;
+        }
+
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+
+        updateCoinDisplay();
+        renderGrid();
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+</html>

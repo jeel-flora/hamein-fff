@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Spin and Win</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"
+          crossorigin="anonymous"></script>
+
+          <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+
+    <style>
+        /* ── Wheel area ── */
+        .wheel-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 24px;
+            gap: 18px;
+            padding: 0 20px;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        .wheel-outer {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #0d0f1c;
+            border: 10px solid #0d0f1c;
+            box-shadow: 0 0 0 5px #ffffff, 0 0 0 14px #0d0f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #wheelCanvas {
+            border-radius: 50%;
+            display: block;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-top: 28px solid #FE9E00;
+            z-index: 10;
+        }
+
+        /* ── Spin count badge ── */
+        .spin-count-badge {
+            background: #151828;
+            border: 1px solid #262837;
+            border-radius: 50px;
+            padding: 12px 32px;
+            max-width: 320px;
+            margin: 8px auto;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .spin-count-badge .spin-num {
+            color: #66D304;
+            font-weight: 700;
+        }
+
+        /* ── Result message ── */
+        .result-msg {
+            display: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 28px;
+            text-align: center;
+        }
+
+        /* ── Spin button (normal) ── */
+        .spin-btn {
+            width: 100%;
+            max-width: 320px;
+            padding: 16px;
+            background: linear-gradient(90deg, #037AFF 1.17%, #08BAFF 98.56%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+            transition: opacity 0.2s;
+            position: relative;
+        }
+
+        .spin-btn:not(:disabled):active { transform: scale(0.98); }
+
+        .ad-tag-btn {
+            position: absolute;
+            top: -6px; right: -4px;
+            font-size: 10px;
+            color: #fff;
+            letter-spacing: 0;
+            text-transform: none;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+
+<body>
+    <section>
+        <main>
+            <div class="main_div">
+                <div class="fff_game_section">
+
+                    <!-- Header -->
+                    <div class="header">
+                        <img src="assets/images/left-arrow.webp" alt="Back" id="backButton" class="back-btn">
+                        <h1>Spin and Win</h1>
+                        <div class="coin-badge">
+                            <img src="assets/icons/diamond.png" alt="diamond" />
+                            <div class="divider"></div>
+                            <span id="coinDisplay">0</span> 
+                        </div>
+                    </div>
+
+                     <!-- Spin count -->
+                        <div class="spin-count-badge">
+                            You Have <span class="spin-num" id="spinCount">10</span> Spin
+                        </div>
+
+                    <div class="wheel-area">
+
+                        <!-- Wheel -->
+                        <div class="wheel-container">
+                            <div class="pointer"></div>
+                            <div class="wheel-outer">
+                                <canvas id="wheelCanvas" width="268" height="268"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Result message -->
+                        <div class="result-msg" id="resultMsg"></div>
+
+                        <!-- Normal SPIN NOW button -->
+                        <button class="spin-btn" id="spinBtn">SPIN NOW</button>
+
+                        <div id="watchAdWrap" style="width: 100%;">
+                            <button class="spin-btn" id="watchAdBtn">
+                                SPIN NOW
+                                <span class="ad-tag-btn">Ad</span>
+                            </button>
+                        </div>
+
+                        <!-- Banner ad + Watch Ad button (shown when spins run out) -->
+                        <div class="gadsbanner">
+                            <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640"
+                                data-ad-slot="7585417296" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                        
+                            <label
+                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                        
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script> -->
+                            <!-- /22650303251/Display_1 -->
+                    <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+                    <script>
+                        googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+                    </script>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        /* ── Config ── */
+        const PRIZES      = [10, 25, 5, 50, 15, 100, 20, 30, 40, 75];
+        const COLORS      = ['#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff'];
+        const TXTCOLS     = ['#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD','#ffffff','#08ABFD'];
+        const SEGMENTS    = PRIZES.length;
+        const ARC         = (2 * Math.PI) / SEGMENTS;
+        const DEFAULT_SPINS = 10;
+        const AD_BONUS_SPINS = 5; // spins rewarded after watching ad
+
+        /* ── State ── */
+        let coins      = parseInt(localStorage.getItem('coins')     ?? '0');
+        let spinCount  = parseInt(localStorage.getItem('spinCount') ?? DEFAULT_SPINS);
+        let currentAngle = 0;
+        let spinning   = false;
+
+        /* ── Canvas ── */
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx    = canvas.getContext('2d');
+        const cx = canvas.width  / 2;
+        const cy = canvas.height / 2;
+        const r  = cx - 4;
+
+        function drawWheel(angle) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < SEGMENTS; i++) {
+                const start = angle + i * ARC;
+                const end   = start + ARC;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, start, end);
+                ctx.closePath();
+                ctx.fillStyle   = COLORS[i];
+                ctx.fill();
+                ctx.strokeStyle = COLORS[i] === '#08ABFD' ? '#06a0f0' : '#e8e8e8';
+                ctx.lineWidth   = 1.5;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + ARC / 2);
+                ctx.textAlign  = 'right';
+                ctx.fillStyle  = TXTCOLS[i];
+                ctx.font       = 'bold 12px Rubik, sans-serif';
+                ctx.fillText('+' + PRIZES[i], r - 10, 5);
+                ctx.restore();
+            }
+            ctx.beginPath();
+            ctx.arc(cx, cy, 26, 0, 2 * Math.PI);
+            ctx.fillStyle = '#cccccc';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx, cy, 20, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+        }
+
+        /* ── UI update ── */
+        function updateUI() {
+            document.getElementById('spinCount').textContent  = spinCount;
+            document.getElementById('coinDisplay').textContent = coins;
+
+            const spinBtn     = document.getElementById('spinBtn');
+            const watchAdWrap = document.getElementById('watchAdWrap');
+
+            if (spinCount > 0) {
+                /* Has spins — show normal button, hide ad section */
+                spinBtn.style.display = 'block';
+                spinBtn.disabled      = spinning;
+                watchAdWrap.style.display = 'none';   
+            } else {
+                /* No spins — hide spin button, show ad banner + watch ad button */
+                spinBtn.style.display = 'none';
+                watchAdWrap.style.display = 'block';
+            }
+        }
+
+        /* ── Winning index ── */
+        function getWinningIndex(finalAngle) {
+            const pointerAngle = -Math.PI / 2;
+            let relative = pointerAngle - finalAngle;
+            relative = ((relative % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            return Math.floor(relative / ARC) % SEGMENTS;
+        }
+
+        /* ── Spin ── */
+        function spinWheel() {
+            const resultEl = document.getElementById('resultMsg');
+            resultEl.style.display = 'none';
+            resultEl.textContent = '';
+
+            if (spinning || spinCount <= 0) return;
+            spinning = true;
+            spinCount--;
+            localStorage.setItem('spinCount', spinCount);
+            document.getElementById('resultMsg').textContent = '';
+            updateUI();
+
+            const extraSpins  = 5 + Math.random() * 5;
+            const targetAngle = currentAngle + extraSpins * 2 * Math.PI + Math.random() * 2 * Math.PI;
+            const duration    = 4000;
+            const startTime   = performance.now();
+            const startAngle  = currentAngle;
+
+            function animate(now) {
+                const elapsed  = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                currentAngle   = startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - progress, 4));
+                drawWheel(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    currentAngle = targetAngle % (2 * Math.PI);
+                    spinning     = false;
+                    const idx = getWinningIndex(currentAngle);
+                    const won = PRIZES[idx];
+                    coins += won;
+                    localStorage.setItem('coins', coins);
+                    document.getElementById('resultMsg').style.display = 'block';
+                    document.getElementById('resultMsg').textContent = '🎉 You won +' + won + ' diamonds!';
+                    updateUI();
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* ── Watch Ad → reward spins ── */
+        document.getElementById('watchAdBtn').addEventListener('click', function () {
+            const btn = this;
+            btn.disabled    = true;
+            btn.textContent = '⏳ Loading Ad...';
+
+            /* Fire interstitial ad via AdSense H5 Games API */
+            window.adsbygoogle = window.adsbygoogle || [];
+            var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+
+            adBreak({
+                type: 'reward',
+                name: 'spin_reward',
+                beforeReward: function (showAdFn) {
+                    /* Called when ad is ready — show it immediately */
+                    showAdFn();
+                },
+                adViewed: function () {
+                    /* User watched the full ad — grant full bonus spins */
+                    spinCount += AD_BONUS_SPINS;
+                    localStorage.setItem('spinCount', spinCount);
+                    const resultEl = document.getElementById('resultMsg');
+                    resultEl.style.display = 'block';
+                    resultEl.textContent = '✅ +' + AD_BONUS_SPINS + ' spins added!';
+                    btn.disabled  = false;
+                    btn.innerHTML = 'SPIN NOW<span class="ad-tag-btn">Ad</span>';
+                    updateUI();
+                },
+                adDismissed: function () {
+                    /* User closed the ad early — grant 1 fallback spin */
+                    spinCount += 1;
+                    localStorage.setItem('spinCount', spinCount);
+                    const resultEl = document.getElementById('resultMsg');
+                    resultEl.style.display = 'block';
+                    resultEl.textContent = '✅ +1 spin added!';
+                    btn.disabled  = false;
+                    btn.innerHTML = 'SPIN NOW<span class="ad-tag-btn">Ad</span>';
+                    updateUI();
+                },
+                adBreakDone: function (info) {
+                    /* Fallback if ad not available at all */
+                    if (info.breakStatus !== 'viewed' && info.breakStatus !== 'dismissed') {
+                        spinCount += 1;
+                        localStorage.setItem('spinCount', spinCount);
+                        document.getElementById('resultMsg').textContent = '✅ +1 spin added!';
+                        btn.disabled  = false;
+                        btn.innerHTML = 'SPIN NOW<span class="ad-tag-btn">Ad</span>';
+                        updateUI();
+                    }
+                }
+            });
+        });
+
+        /* ── Init ── */
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+        document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+        drawWheel(currentAngle);
+        updateUI();
+    </script>
+
+<script src="css/global-fix.js"></script>
+</body>
+</html>

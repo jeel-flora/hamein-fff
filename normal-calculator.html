@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Normal Calculator</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541354467646640"   crossorigin="anonymous"></script>
+    <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    googletag.defineSlot('/22650303251/Display_1', [[250, 250], [468, 60], [300, 250], [320, 480], [336, 280], [768, 1024], [300, 600], [1024, 768], [480, 320]], 'div-gpt-ad-1780051172389-0').addService(googletag.pubads());
+    googletag.enableServices();
+  });
+</script>
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NWNKN4GZ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9NWNKN4GZ8', { page_path: window.location.pathname });
+    </script> -->
+    <style>
+        .result-sub { font-size: 13px; color: #556070; margin-top: 6px; }
+
+        /* Packs reference table */
+        .packs-title { font-size: 14px; color: #8899bb; margin: 24px 0 10px; font-weight: 600; }
+        .packs-table { width: 100%; border-collapse: collapse; }
+        .packs-table th, .packs-table td {
+            padding: 10px 12px; text-align: left;
+            border-bottom: 1px solid #1a2340; font-size: 14px; color: #c0c8d8;
+        }
+        .packs-table th { color: #8899bb; font-weight: 600; font-size: 13px; }
+        .packs-table tr:last-child td { border-bottom: none; }
+
+    </style>
+</head>
+<body>
+    <section><main><div class="main_div"><div class="fff_game_section">
+
+        <div class="header">
+            <div class="back-btn" id="backButton"><img src="assets/images/left-arrow.webp" alt="Back"></div>
+            <h1>Normal Calculator</h1>
+            <div class="header-spacer"></div>
+        </div>
+
+        <div class="content">
+            <div class="desc-block">
+                <p>Enter your budget in USD to find out how many Free Fire diamonds you can get. The Normal Calculator finds the best combination of official Garena diamond packs that fits your budget.</p>
+                <p>Plan your top-up budget efficiently so you never overspend on diamonds again.</p>
+            </div>
+
+            <div class="input-group">
+                <span class="input-label">Your Budget (USD $)</span>
+                <input type="number" class="calc-input" id="usd-input" placeholder="e.g. 10.00" min="0" step="0.01">
+            </div>
+
+            <button class="calc-btn" id="calc-btn">Calculate</button>
+
+            <div class="gadsbanner">
+                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3541354467646640" data-ad-slot="7585417296"
+                    data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+                <label
+                    style="display: block; margin: 0px auto; width: fit-content; letter-spacing: 4px; color: rgb(65, 77, 101); font: 400 9px / 2 Arial, sans-serif; opacity: 0.7;">ADVERTISEMENT</label>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script> -->
+
+                <!-- /22650303251/Display_1 -->
+            <div id='div-gpt-ad-1780051172389-0' style='min-width: 250px; min-height: 250px;'>
+            <script>
+                googletag.cmd.push(function() { googletag.display('div-gpt-ad-1780051172389-0'); });
+            </script>
+            </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-label">You can buy approximately</div>
+                <div class="result-value" id="result">0 💎</div>
+                <div class="result-sub" id="result-sub">Enter a budget above</div>
+            </div>
+
+            <p class="packs-title">Official Garena Diamond Packs</p>
+            <table class="packs-table">
+                <thead><tr><th>Price (USD)</th><th>Diamonds</th><th>Rate</th></tr></thead>
+                <tbody>
+                    <tr><td>$0.99</td><td>70 💎</td><td>70.7/USD</td></tr>
+                    <tr><td>$1.99</td><td>140 💎</td><td>70.4/USD</td></tr>
+                    <tr><td>$4.99</td><td>355 💎</td><td>71.1/USD</td></tr>
+                    <tr><td>$9.99</td><td>720 💎</td><td>72.1/USD</td></tr>
+                    <tr><td>$19.99</td><td>1,450 💎</td><td>72.5/USD</td></tr>
+                    <tr><td>$49.99</td><td>3,640 💎</td><td>72.8/USD</td></tr>
+                    <tr><td>$99.99</td><td>7,280 💎</td><td>72.8/USD</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div></div></main></section>
+
+    <script>
+        const PACKS = [
+            { usd: 99.99, diamonds: 7280 },
+            { usd: 49.99, diamonds: 3640 },
+            { usd: 19.99, diamonds: 1450 },
+            { usd: 9.99, diamonds: 720 },
+            { usd: 4.99, diamonds: 355 },
+            { usd: 1.99, diamonds: 140 },
+            { usd: 0.99, diamonds: 70 },
+        ];
+
+        document.getElementById('calc-btn').addEventListener('click', function () {
+            const input = document.getElementById('usd-input').value.trim();
+
+            if (input === '' || parseFloat(input) <= 0) {
+                alert('Please enter a valid budget');
+                return;
+            }
+
+            let budget = parseFloat(input);
+            let remaining = budget;
+            let totalDiamonds = 0;
+            let packsUsed = [];
+
+            PACKS.forEach(pack => {
+                while (remaining >= pack.usd - 0.001) {
+                    remaining = parseFloat((remaining - pack.usd).toFixed(2));
+                    totalDiamonds += pack.diamonds;
+                    packsUsed.push('$' + pack.usd);
+                }
+            });
+
+            document.getElementById('result').textContent =
+                totalDiamonds.toLocaleString() + ' 💎';
+
+            const packSummary = packsUsed.length
+                ? 'Packs: ' + packsUsed.slice(0, 5).join(' + ') + (packsUsed.length > 5 ? ' ...' : '')
+                : 'Budget too low for any pack ($0.99 min)';
+
+            document.getElementById('result-sub').textContent = packSummary;
+
+            setTimeout(() => {
+                document.querySelector('.result-card').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 200);
+        });
+
+        document.getElementById('backButton').addEventListener('click', () => window.history.back());
+    </script>
+<script src="css/global-fix.js"></script>
+</body>
+</html>
